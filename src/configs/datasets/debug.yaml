@@ -1,0 +1,13 @@
+defaults:
+  - mvp
+  - _self_
+
+train:
+  corpus_dir: data/corpus/debug
+  sources:
+    hplt:
+      min_quality: 10
+      max_documents: null
+    wiki:
+      subset: sample
+      max_documents: 1000

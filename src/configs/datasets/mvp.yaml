@@ -1,0 +1,32 @@
+train:
+  _target_: src.datasets.CorpusDataset
+  part: train
+  corpus_dir: data/corpus/mvp
+  block_size: 256
+  seed: 42
+  min_chars: 200
+  min_cyrillic_ratio: 0.6
+  min_letter_ratio: 0.5
+  val_fraction: 0.01
+  test_fraction: 0.01
+  sources:
+    hplt:
+      _target_: src.datasets.HPLTDataset
+      min_quality: 9
+      max_documents: 150000
+    wiki:
+      _target_: src.datasets.TatarWikiDataset
+      subset: full
+      max_documents: 50000
+val:
+  _target_: src.datasets.CorpusDataset
+  part: val
+  corpus_dir: ${datasets.train.corpus_dir}
+  block_size: ${datasets.train.block_size}
+  seed: ${datasets.train.seed}
+  min_chars: ${datasets.train.min_chars}
+  min_cyrillic_ratio: ${datasets.train.min_cyrillic_ratio}
+  min_letter_ratio: ${datasets.train.min_letter_ratio}
+  val_fraction: ${datasets.train.val_fraction}
+  test_fraction: ${datasets.train.test_fraction}
+  sources: ${datasets.train.sources}

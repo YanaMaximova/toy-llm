@@ -1,0 +1,14 @@
+defaults:
+  - datasets: debug
+  - tokenizer: bpe
+  - dataloader: example
+  - transforms: none
+  - _self_
+tokenize: false
+estimate_with: null
+tokenizer:
+  path: ${datasets.train.corpus_dir}/bpe_${tokenizer_fit.vocab_size}.json
+tokenizer_fit:
+  vocab_size: 8000
+  min_count: null
+  save_counts: true
